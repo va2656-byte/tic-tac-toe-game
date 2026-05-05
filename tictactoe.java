@@ -1,21 +1,21 @@
-import java.util.Scanner;
-
 public class TicTacToe {
 
-    // Method to get user input
-    public static int getUserInput() {
-        Scanner sc = new Scanner(System.in);
+    // Method to convert slot to row & column
+    public static int[] getRowCol(int slot) {
 
-        System.out.print("Enter slot (1-9): ");
-        int slot = sc.nextInt();
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
 
-        return slot;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
 
-        int userSlot = getUserInput();
+        int slot = 5; // example input
 
-        System.out.println("You selected: " + userSlot);
+        int[] position = getRowCol(slot);
+
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 }
