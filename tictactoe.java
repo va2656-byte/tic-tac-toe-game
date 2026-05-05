@@ -1,24 +1,35 @@
+import java.util.Random;
+
 public class TicTacToe {
 
     public static void main(String[] args) {
 
-        // Step 1: Create 3x3 board
-        char[][] board = new char[3][3];
+        // Step 1: Create Random object
+        Random random = new Random();
 
-        // Step 2: Initialize all cells with '-'
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        // Step 2: Toss (0 or 1)
+        int toss = random.nextInt(2);
+
+        // Step 3: Declare variables
+        char playerSymbol;
+        char computerSymbol;
+        String currentPlayer;
+
+        // Step 4: Decide first player and symbols
+        if (toss == 0) {
+            playerSymbol = 'X';
+            computerSymbol = 'O';
+            currentPlayer = "Player";
+        } else {
+            playerSymbol = 'O';
+            computerSymbol = 'X';
+            currentPlayer = "Computer";
         }
 
-        // Step 3: Print the board
-        System.out.println("Tic-Tac-Toe Board:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        // Step 5: Display result
+        System.out.println("Toss Result:");
+        System.out.println("Player Symbol: " + playerSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("First Turn: " + currentPlayer);
     }
 }
