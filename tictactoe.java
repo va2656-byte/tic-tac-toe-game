@@ -1,19 +1,8 @@
 public class TicTacToe {
 
-    // Method to validate move
-    public static boolean isValidMove(char[][] board, int row, int col) {
-
-        // Check bounds (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    // Method to place move
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 
     public static void main(String[] args) {
@@ -26,11 +15,16 @@ public class TicTacToe {
 
         int row = 1;
         int col = 1;
+        char symbol = 'X';
 
-        if (isValidMove(board, row, col)) {
-            System.out.println("Valid Move");
-        } else {
-            System.out.println("Invalid Move");
+        placeMove(board, row, col, symbol);
+
+        // Display updated board
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
     }
 }
