@@ -1,63 +1,84 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
-    // Reuse validation method
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        return (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-');
+    // Display board
+    public static void printBoard(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 
-    // Convert slot to row & column
-    public static int[] getRowCol(int slot) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
-        return new int[]{row, col};
-    }
-
-    // Place move
-    public static void placeMove(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
-
-    // UC7: Computer move
-    public static void computerMove(char[][] board, char computerSymbol) {
-
-        Random rand = new Random();
-        int slot;
-        int row, col;
-
-        // Loop until valid move found
-        while (true) {
-            slot = rand.nextInt(9) + 1; // 1–9
-
-            int[] pos = getRowCol(slot);
-            row = pos[0];
-            col = pos[1];
-
-            if (isValidMove(board, row, col)) {
-                placeMove(board, row, col, computerSymbol);
-                System.out.println("Computer chose slot: " + slot);
-                break;
+    // Check win
+    public static boolean checkWin(char[][] b, char s) {
+        for (int i = 0; i < 3; i++) {
+            if ((b[i][0] == s && b[i][1] == s && b[i][2] == s) ||
+                (b[0][i] == s && b[1][i] == s && b[2][i] == s)) {
+                return true;
             }
         }
+        return (b[0][0] == s && b[1][1] == s && b[2][2] == s) ||
+               (b[0][2] == s && b[1][1] == s && b[2][0] == s);
+    }
+
+    // Check draw
+    public static boolean isDraw(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') return false;
+            }
+        }
+        return true;
     }
 
     public static void main(String[] args) {
 
+        Scanner sc = new Scanner(System.in);
         char[][] board = {
             {'-', '-', '-'},
             {'-', '-', '-'},
             {'-', '-', '-'}
         };
 
-        computerMove(board, 'O');
+        char currentPlayer = 'X';
+        boolean gameOver = false;
 
-        // Display board
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
+        while (!gameOver) {
+
+            printBoard(board);
+            System.out.println("Player " + currentPlayer + " turn:");
+
+            int slot = sc.nextInt();
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
+
+            // Simple validation
+            if (row < 0 || row > 2 || col < 0 || col > 2 || board[row][col] != '-') {
+                System.out.println("Invalid move! Try again.");
+                continue;
             }
-            System.out.println();
+
+            board[row][col] = currentPlayer;
+
+            // Check win
+            if (checkWin(board, currentPlayer)) {
+                printBoard(board);
+                System.out.println("Player " + currentPlayer + " wins!");
+                gameOver = true;
+            }
+            // Check draw
+            else if (isDraw(board)) {
+                printBoard(board);
+                System.out.println("Game is a draw!");
+                gameOver = true;
+            }
+            // Switch turn
+            else {
+                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+            }
         }
     }
 }
